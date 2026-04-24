@@ -28,6 +28,9 @@ replay_pid*
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
+# Environment variables (機密情報 - コミット禁止)
+.env
+
 # IDE
 .idea/
 *.iml

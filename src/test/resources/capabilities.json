@@ -1,9 +1,9 @@
 {
   "platformName": "iOS",
   "appium:automationName": "XCUITest",
-  "appium:deviceName": "iPhone 15",
+  "appium:deviceName": "iPad",
   "appium:platformVersion": "17.0",
-  "appium:bundleId": "com.example.app",
+
   "appium:noReset": true,
   "appium:newCommandTimeout": 60,
   "appium:wdaLaunchTimeout": 60000,

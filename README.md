@@ -27,7 +27,9 @@ src/test/resources/
 
 ## Configuration
 
-Edit `src/test/resources/capabilities.json` to match your device/simulator:
+### capabilities.json
+
+デバイス・シミュレーターの基本設定を `src/test/resources/capabilities.json` で管理します：
 
 ```json
 {
@@ -35,16 +37,38 @@ Edit `src/test/resources/capabilities.json` to match your device/simulator:
   "appium:automationName": "XCUITest",
   "appium:deviceName": "iPhone 15",
   "appium:platformVersion": "17.0",
-  "appium:bundleId": "com.example.app",
   "appium:noReset": true
 }
 ```
 
-The Appium server URL defaults to `http://127.0.0.1:4723` and can be overridden with the system property:
+### 環境変数 (.env)
+
+機密情報や環境依存の値はプロジェクトルートの `.env` ファイルで管理します。
+`.env` ファイルはリポジトリにコミットしないでください（`.gitignore` に追加済み）。
+
+`.env.example` を参考に `.env` を作成してください：
+
+```bash
+cp .env.example .env
+```
+
+`.env.example`:
 
 ```
--Dappium.url=http://127.0.0.1:4723
+APPIUM_SERVER_URL=http://127.0.0.1:4723
+BUNDLE_ID=com.example.app
+XCODE_ORG_ID=                  # Apple Developer Team ID（実機テスト時のみ必要）
+XCODE_SIGNING_ID=iPhone Developer  # 実機テスト時のみ必要
 ```
+
+| 変数名 | 説明 | デフォルト値 |
+|---|---|---|
+| `APPIUM_SERVER_URL` | AppiumサーバーのURL | `http://127.0.0.1:4723` |
+| `BUNDLE_ID` | テスト対象アプリのBundle ID | なし（必須） |
+| `XCODE_ORG_ID` | Apple Developer Team ID | なし（実機テスト時必須） |
+| `XCODE_SIGNING_ID` | コード署名証明書の種類 | なし（実機テスト時必須） |
+
+CI環境（GitHub Actions等）ではリポジトリのシークレット変数として登録してください。
 
 ## Running Tests
 
